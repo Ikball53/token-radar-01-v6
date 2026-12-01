@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Radar v6 — which pre-token protocol is worth farming next</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>LAUNCH RADAR <span class="v6">v6</span></h1>
+    <p class="sub">Every protocol DefiLlama tracks, ranked by what its token would be worth if its record stayed as it is. A protocol <b>records no token</b> — never that it has none.</p>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="strip" id="integrity" aria-label="Integrity strip"></section>
+
+<section class="panels">
+  <div class="panel" id="auditPanel">
+    <h2>Model audit — every term earned its place twice</h2>
+    <p class="note">Candidate terms were fitted on protocols whose token already trades, then tested on two held-out folds. A term survives only if it improves held-out R&sup2; in <b>both</b> folds. Dropped terms are listed, not hidden.</p>
+    <table class="audit" id="auditTable"></table>
+    <p class="note" id="modelLine"></p>
+  </div>
+  <div class="panel" id="detailPanel">
+    <h2>Protocol detail</h2>
+    <div id="detail">Click any row to see its value breakdown, token odds and costed farm plan.</div>
+  </div>
+</section>
+
+<section class="controls">
+  <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search">
+  <select id="fStatus" aria-label="Status filter">
+    <option value="all">All 758 protocols</option>
+    <option value="pre-token">Pre-token only</option>
+    <option value="watchlist">Watchlist only (40)</option>
+    <option value="token-trades">Token already trades</option>
+    <option value="farm">Verdict: Farm</option>
+  </select>
+  <select id="fCat" aria-label="Category filter"><option value="">Every category</option></select>
+  <select id="fChain" aria-label="Chain filter"><option value="">Every chain</option></select>
+  <select id="fSort" aria-label="Sort">
+    <option value="value">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="growth">Sort: 7-day growth</option>
+    <option value="odds">Sort: token odds</option>
+    <option value="net">Sort: net $/hour</option>
+    <option value="age">Sort: age (days)</option>
+  </select>
+  <span class="count" id="count"></span>
+</section>
+
+<main>
+<table class="board">
+  <thead><tr>
+    <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>7d</th>
+    <th>Age</th><th>Token odds</th><th>Implied value</th><th>Net $/hr</th><th>Verdict</th>
+  </tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+</main>
+
+<footer>
+  <h2>How this radar works — read before you farm</h2>
+  <p id="method"></p>
+  <p class="note">Assumptions, stated plainly: the value model is fitted on the 158 protocols whose token trades (log market cap on log TVL plus the kept terms); a pre-token protocol's implied value is the model's prediction, never a promise. Token odds are the peers' own record — how often protocols like this one carry a token — not a launch forecast. Farm verdicts assume 2% of implied value reaches farmers over 26 weeks, split among the farmers the protocol's TVL implies at a $10,000 average deposit, minus gas. Nothing here predicts whether or when a token is issued. Data: DefiLlama snapshot as of <span id="asof"></span>.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
